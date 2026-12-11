@@ -26,14 +26,20 @@ Java 콘솔 프로그램으로 거래를 기록·조회·삭제하고 월별 수
 - JDK 17 이상 (JDK 21에서 개발·테스트), 외부 라이브러리 없음
 
 ## 5. 실행 방법
+### 소스 받기
+- GitHub 저장소 화면에서 **Code → Download ZIP**으로 받아 압축을 풉니다.
+  (git이 있으면 `git clone https://github.com/hyeonjin1234/personal-ledger.git`)
+- 압축을 푼 폴더(`src`, `data`, `README.md`가 보이는 폴더)에서 명령 프롬프트(터미널)를 엽니다.
+
+### 컴파일 및 실행
 ```bash
 mkdir out
 javac -encoding UTF-8 -d out src/*.java
 java -Dstdout.encoding=UTF-8 -Dfile.encoding=UTF-8 -cp out Main
 ```
-- 저장소 최상위 폴더에서 실행하세요. (`data/ledger.csv`를 상대경로로 읽습니다.)
-- `data/ledger.csv`에 샘플 5건이 들어 있어 바로 조회·합계를 확인할 수 있습니다.
-- Windows 명령 프롬프트에서 한글이 깨지면 먼저 `chcp 65001`을 입력하세요. IDE에서 실행할 때는 작업 디렉터리를 프로젝트 루트로 두세요.
+- 반드시 위 폴더(저장소 최상위)에서 실행하세요. `data/ledger.csv`를 상대경로로 읽습니다.
+- `data/ledger.csv`에 샘플 5건이 들어 있어 실행 직후 `2`(전체 조회), `4`(월별 합계, 예: `2026-12`)로 바로 확인할 수 있습니다.
+- Windows 명령 프롬프트에서 한글이 깨지면 먼저 `chcp 65001`을 입력하세요. IDE(IntelliJ, Eclipse)에서는 `src/Main.java`를 실행하고 작업 디렉터리를 프로젝트 루트로 두세요.
 
 ### 사용 예시
 ```
