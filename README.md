@@ -41,6 +41,7 @@ java -Dstdout.encoding=UTF-8 -Dfile.encoding=UTF-8 -cp out Main
 ```
 - 반드시 최상위 폴더에서 실행하세요. `data/ledger.csv`를 상대경로로 읽습니다.
 - Windows 명령 프롬프트에서 한글이 깨지면 먼저 `chcp 65001`을 입력하세요.
+- `javac`을(를) 찾을 수 없다는 오류가 나면 JDK가 설치되지 않았거나 PATH에 등록되지 않은 것입니다. JDK 17 이상을 설치하거나, 아래 **방법 2(IntelliJ)**로 실행하세요. (JDK가 설치돼 있다면 `set PATH=<JDK 설치 폴더>\bin;%PATH%`를 입력한 뒤 다시 시도하세요.)
 
 ### 방법 2. IntelliJ IDEA로 실행
 1. IntelliJ에서 **File → Open**으로 위 최상위 폴더를 엽니다. (Trust Project를 누릅니다.)
