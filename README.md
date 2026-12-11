@@ -29,17 +29,28 @@ Java 콘솔 프로그램으로 거래를 기록·조회·삭제하고 월별 수
 ### 소스 받기
 - GitHub 저장소 화면에서 **Code → Download ZIP**으로 받아 압축을 풉니다.
   (git이 있으면 `git clone https://github.com/hyeonjin1234/personal-ledger.git`)
-- 압축을 푼 폴더(`src`, `data`, `README.md`가 보이는 폴더)에서 명령 프롬프트(터미널)를 엽니다.
+- 압축을 풀면 생기는 폴더 안에 `src`, `data`, `tests`, `README.md`가 있습니다. 이 폴더가 프로젝트 최상위 폴더입니다.
 
-### 컴파일 및 실행
+### 방법 1. 명령 프롬프트(터미널)로 실행
+1. 위 최상위 폴더를 열고, 파일 탐색기 주소창에 `cmd`를 입력해 엔터를 치면 그 폴더에서 명령 프롬프트가 열립니다. (Mac/Linux는 해당 폴더에서 터미널을 엽니다.)
+2. 아래 명령을 한 줄씩 입력합니다.
 ```bash
 mkdir out
 javac -encoding UTF-8 -d out src/*.java
 java -Dstdout.encoding=UTF-8 -Dfile.encoding=UTF-8 -cp out Main
 ```
-- 반드시 위 폴더(저장소 최상위)에서 실행하세요. `data/ledger.csv`를 상대경로로 읽습니다.
-- `data/ledger.csv`에 샘플 5건이 들어 있어 실행 직후 `2`(전체 조회), `4`(월별 합계, 예: `2026-12`)로 바로 확인할 수 있습니다.
-- Windows 명령 프롬프트에서 한글이 깨지면 먼저 `chcp 65001`을 입력하세요. IDE(IntelliJ, Eclipse)에서는 `src/Main.java`를 실행하고 작업 디렉터리를 프로젝트 루트로 두세요.
+- 반드시 최상위 폴더에서 실행하세요. `data/ledger.csv`를 상대경로로 읽습니다.
+- Windows 명령 프롬프트에서 한글이 깨지면 먼저 `chcp 65001`을 입력하세요.
+
+### 방법 2. IntelliJ IDEA로 실행
+1. IntelliJ에서 **File → Open**으로 위 최상위 폴더를 엽니다. (Trust Project를 누릅니다.)
+2. **File → Project Structure → Project**에서 SDK를 JDK 17 이상으로 지정합니다. 목록에 없으면 **Add SDK → Download JDK**를 선택합니다.
+3. 같은 창의 **Modules**에서 `src` 폴더를 선택하고 **Sources**(파란 폴더)를 눌러 소스 폴더로 지정한 뒤 OK를 누릅니다.
+4. `src/Main.java`를 열고 `main` 옆의 초록색 ▶ 버튼으로 실행합니다. 작업 디렉터리는 프로젝트 최상위 폴더(기본값)여야 합니다.
+5. 하단 콘솔에서 숫자를 입력하며 사용합니다. 한글이 깨지면 실행 설정의 VM options에 `-Dstdout.encoding=UTF-8 -Dfile.encoding=UTF-8`을 추가하세요.
+
+### 실행 확인
+`data/ledger.csv`에 샘플 5건이 들어 있어, 실행하면 `데이터를 불러왔습니다.`가 나오고 `2`(전체 조회), `4`(월별 합계, 예: `2026-12`)로 바로 확인할 수 있습니다.
 
 ### 사용 예시
 ```
